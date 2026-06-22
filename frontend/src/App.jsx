@@ -1,14 +1,11 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import './App.css'
+import Login from "./pages/Login";
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<h1>Amdox ERP</h1>} />
-      </Routes>
-    </Router>
-  )
+    <div>
+      <Login />
+    </div>
+  );
 }
 
-export default App
+export default App;
