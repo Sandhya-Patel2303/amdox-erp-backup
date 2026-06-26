@@ -1,53 +1,149 @@
+import React,{useEffect,useState} from "react";
+import {useNavigate} from "react-router-dom";
+import api from "../services/api";
 import "./Dashboard.css";
 
-function Dashboard() {
-  return (
-    <div className="dashboard">
+const Dashboard=()=>{
 
-      <div className="sidebar">
-        <h2>Amdox ERP</h2>
+const navigate=useNavigate();
 
-        <ul>
-          <li>Dashboard</li>
-          <li>Employees</li>
-          <li>Inventory</li>
-          <li>Finance</li>
-          <li>Reports</li>
-        </ul>
-      </div>
+const [stats,setStats]=useState({
 
-      <div className="content">
+employeeCount:0,
+products:0,
+revenue:0,
+totalExpense:0,
+netProfit:0
 
-        <h1>Dashboard</h1>
+});
 
-        <div className="cards">
+useEffect(()=>{
 
-          <div className="card">
-            <h3>Total Employees</h3>
-            <p>25</p>
-          </div>
+fetchDashboardData();
 
-          <div className="card">
-            <h3>Total Revenue</h3>
-            <p>₹50,000</p>
-          </div>
+},[]);
 
-          <div className="card">
-            <h3>Products</h3>
-            <p>120</p>
-          </div>
+const fetchDashboardData=async()=>{
 
-          <div className="card">
-            <h3>Attendance</h3>
-            <p>92%</p>
-          </div>
+try{
 
-        </div>
+const response=await api.get(
+"http://localhost:5000/dashboard/stats"
+);
 
-      </div>
+setStats(response.data);
 
-    </div>
-  );
+}catch(error){
+
+console.log(error);
+
 }
+
+};
+
+return(
+
+<div className="dashboard">
+
+<div className="sidebar">
+
+<h2 className="logo">
+AMDOX ERP
+</h2>
+
+<ul>
+
+<li onClick={()=>navigate("/dashboard")}>
+Dashboard
+</li>
+
+<li onClick={()=>navigate("/employees")}>
+Employees
+</li>
+
+<li onClick={()=>navigate("/inventory")}>
+Inventory
+</li>
+
+<li onClick={()=>navigate("/finance")}>
+Finance
+</li>
+
+<li onClick={()=>navigate("/reports")}>
+Reports
+</li>
+
+<li
+onClick={()=>{
+localStorage.removeItem("token");
+navigate("/");
+}}
+>
+Logout
+</li>
+
+</ul>
+
+</div>
+
+<div className="main-content">
+
+<div className="welcome-box">
+
+<h1>
+Welcome to Amdox ERP
+</h1>
+
+<p>
+Manage your business in one place
+</p>
+
+</div>
+
+<div className="dashboard-cards">
+
+<div className="card" onClick={()=>navigate("/employees")}>
+<h3>Employees</h3>
+<p>{stats.employeeCount}</p>
+</div>
+
+<div className="card" onClick={()=>navigate("/inventory")}>
+<h3>Products</h3>
+<p>{stats.products}</p>
+</div>
+
+<div className="card" onClick={()=>navigate("/finance")}>
+<h3>Revenue</h3>
+<p>₹ {stats.revenue}</p>
+</div>
+
+<div className="card">
+<h3>Expenses</h3>
+<p>₹ {stats.totalExpense}</p>
+</div>
+
+<div className="card">
+<h3>Net Profit</h3>
+<p>₹ {stats.netProfit}</p>
+</div>
+
+<div className="card">
+<h3>Summary</h3>
+<p>
+Employees: {stats.employeeCount}
+<br/>
+Products: {stats.products}
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+);
+
+};
 
 export default Dashboard;

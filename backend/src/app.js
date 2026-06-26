@@ -7,6 +7,9 @@ const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const crypto = require('crypto');
+const dashboardRoutes = require("./modules/dashboard/dashboard.routes");
+const inventoryRoutes = require("./modules/inventory/inventory.routes");
+const financeRoutes = require("./modules/finance/finance.routes");
 
 // Middlewares
 const errorHandler = require('./middleware/error.middleware');
@@ -102,6 +105,7 @@ app.use((req, res, next) => {
   next();
 });
 
+
 // Response Time Logging
 app.use((req, res, next) => {
   const start = Date.now();
@@ -144,7 +148,24 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 // Routes
-app.use(`/api/${API_VERSION}`, require('./routes'));
+
+app.use(
+"/dashboard",
+dashboardRoutes
+);
+app.use(
+"/inventory",
+inventoryRoutes
+);
+app.use(
+"/finance",
+financeRoutes
+);
+
+app.use(
+`/api/${API_VERSION}`,
+require('./routes')
+);
 
 // Invalid JSON Handler
 app.use((err, req, res, next) => {

@@ -1,0 +1,96 @@
+.finance-container{
+padding:30px;
+width:100%;
+min-height:100vh;
+background:#f5f7fb;
+}
+
+.finance-title{
+font-size:30px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+.finance-form{
+
+background:white;
+padding:25px;
+border-radius:12px;
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+
+gap:20px;
+
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+margin-bottom:30px;
+}
+
+.finance-form input,
+.finance-form select{
+
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px;
+
+font-size:15px;
+outline:none;
+
+}
+
+.finance-form input:focus,
+.finance-form select:focus{
+
+border-color:#2563eb;
+
+}
+
+.finance-btn{
+
+grid-column:span 2;
+
+padding:12px;
+
+background:#2563eb;
+color:white;
+
+border:none;
+border-radius:8px;
+
+font-size:16px;
+font-weight:bold;
+
+cursor:pointer;
+
+}
+
+.finance-table{
+
+width:100%;
+border-collapse:collapse;
+
+background:white;
+
+border-radius:12px;
+overflow:hidden;
+
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+
+}
+
+.finance-table th{
+
+padding:15px;
+background:#2563eb;
+color:white;
+
+}
+
+.finance-table td{
+
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+
+}
