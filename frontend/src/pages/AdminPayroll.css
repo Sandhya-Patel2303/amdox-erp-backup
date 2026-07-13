@@ -1,0 +1,33 @@
+.admin-payroll-container {
+  padding: 30px;
+}
+
+.admin-payroll-container h1 {
+  margin-bottom: 20px;
+}
+
+.payroll-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.payroll-table th,
+.payroll-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.payroll-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.payroll-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.payroll-table tr:hover {
+  background-color: #eef5ff;
+}

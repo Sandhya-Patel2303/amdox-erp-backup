@@ -29,7 +29,10 @@ function Register() {
 
       navigate("/");
 
-    }catch(error){
+    }
+    catch(error){
+
+      console.log(JSON.stringify(error.response.data.errors, null, 2));
 
       alert(
         error?.response?.data?.message ||
@@ -37,7 +40,6 @@ function Register() {
       );
 
     }
-
   };
 
   return (

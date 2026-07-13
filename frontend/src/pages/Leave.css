@@ -1,0 +1,43 @@
+.leave-container{
+padding:30px;
+}
+
+.leave-form{
+
+display:flex;
+flex-direction:column;
+gap:15px;
+background:white;
+padding:25px;
+border-radius:15px;
+margin-bottom:30px;
+
+}
+
+.leave-form input,
+.leave-form select,
+.leave-form textarea{
+
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+
+}
+
+.leave-form button{
+
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+}
+
+.leave-card{
+
+background:white;
+padding:20px;
+margin-top:15px;
+border-radius:15px;
+
+}

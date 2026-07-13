@@ -99,3 +99,18 @@ font-weight:bold;
 color:#2563eb;
 
 }
+.welcome-box p{
+
+font-size:16px;
+padding:8px 0;
+
+}
+.welcome-box button{
+
+padding:10px 16px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:15px;
+
+}

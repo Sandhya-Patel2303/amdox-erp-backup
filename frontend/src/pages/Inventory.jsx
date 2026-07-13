@@ -14,6 +14,20 @@ from "../services/inventoryService";
 const Inventory=()=>{
 
 const [products,setProducts]=useState([]);
+const [search,setSearch]=useState("");
+
+const filteredProducts=
+
+products.filter((item)=>
+
+item.name
+?.toLowerCase()
+.includes(
+search.toLowerCase()
+)
+
+);
+
 const [editId,setEditId]=useState(null);
 
 const [formData,setFormData]=useState({
@@ -107,6 +121,18 @@ setFormData(product);
 
 const handleDelete=async(id)=>{
 
+const confirmDelete=
+
+window.confirm(
+"Are you sure you want to delete this product?"
+);
+
+if(!confirmDelete){
+
+return;
+
+}
+
 await deleteProduct(id);
 
 fetchProducts();
@@ -120,6 +146,57 @@ return(
 <h1 className="inventory-title">
 Inventory Management
 </h1>
+{
+
+products
+.filter(
+(item)=>item.quantity<5
+)
+.map((item)=>(
+
+<div
+
+key={item._id}
+
+style={{
+
+background:"#fff3cd",
+padding:"10px",
+marginBottom:"10px",
+borderRadius:"8px"
+
+}}
+
+>
+
+⚠ Low Stock:
+{item.name}
+
+({item.quantity} remaining)
+
+</div>
+
+))
+
+}
+
+<input
+
+type="text"
+placeholder="Search product..."
+
+value={search}
+
+onChange={(e)=>
+setSearch(
+e.target.value
+)
+}
+
+/>
+
+<br/><br/>
+
 
 <form
 className="inventory-form"
@@ -177,6 +254,7 @@ type="submit"
 <th>Category</th>
 <th>Price</th>
 <th>Quantity</th>
+<th>Status</th>
 <th>Actions</th>
 
 </tr>
@@ -185,15 +263,33 @@ type="submit"
 
 <tbody>
 
-{products.map((product)=>(
-
+{filteredProducts.map((product)=>(
 <tr key={product._id}>
 
 <td>{product.name}</td>
 <td>{product.category}</td>
 <td>₹ {product.price}</td>
 <td>{product.quantity}</td>
+<td>
 
+{
+
+product.quantity===0
+
+?
+
+"❌ Out of Stock"
+
+:
+
+product.quantity<5
+?
+"⚠ Low Stock"
+:
+"✅ In Stock"
+}
+
+</td>
 <td>
 
 <button

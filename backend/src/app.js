@@ -10,6 +10,23 @@ const crypto = require('crypto');
 const dashboardRoutes = require("./modules/dashboard/dashboard.routes");
 const inventoryRoutes = require("./modules/inventory/inventory.routes");
 const financeRoutes = require("./modules/finance/finance.routes");
+const attendanceRoutes=
+require(
+"./routes/attendance.routes"
+);
+const leaveRoutes=
+require(
+"./routes/leave.routes"
+);
+const profileRoutes=
+require(
+"./routes/profile.routes"
+);
+const salaryRoutes=
+require(
+"./routes/salary.routes"
+);
+
 
 // Middlewares
 const errorHandler = require('./middleware/error.middleware');
@@ -74,16 +91,7 @@ const apiLimiter = rateLimit({
 });
 app.use('/api', apiLimiter);
 
-// Auth Rate Limiter
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 5,
-  message: {
-    success: false,
-    message: 'Too many login attempts',
-  },
-});
-app.use(`/api/${API_VERSION}/auth`, authLimiter);
+
 
 // Compression
 app.use(compression({ level: 6, threshold: 1024 }));
@@ -94,6 +102,33 @@ app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 // Body Parsers
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Auth Rate Limiter
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  message: {
+    success: false,
+    message: 'Too many login attempts',
+  },
+});
+app.use(`/api/${API_VERSION}/auth`, authLimiter);
+app.use(
+`/api/${API_VERSION}/attendance`,
+attendanceRoutes
+);
+app.use(
+`/api/${API_VERSION}/leave`,
+leaveRoutes
+);
+app.use(
+`/api/${API_VERSION}/profile`,
+profileRoutes
+);
+app.use(
+`/api/${API_VERSION}/salary`,
+salaryRoutes
+);
 
 // Cookie Parser
 app.use(cookieParser());

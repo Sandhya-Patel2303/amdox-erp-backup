@@ -1,0 +1,32 @@
+.profile-container{
+padding:30px;
+}
+
+.profile-card{
+
+background:white;
+padding:30px;
+border-radius:15px;
+display:flex;
+flex-direction:column;
+gap:15px;
+max-width:600px;
+
+}
+
+.profile-card input{
+
+padding:12px;
+border-radius:10px;
+border:1px solid #ddd;
+
+}
+
+.profile-card button{
+
+padding:12px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+
+}

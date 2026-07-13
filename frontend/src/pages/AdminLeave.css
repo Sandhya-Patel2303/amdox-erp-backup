@@ -1,0 +1,33 @@
+.admin-leave-container {
+  padding: 30px;
+}
+
+.admin-leave-container h1 {
+  margin-bottom: 20px;
+}
+
+.leave-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.leave-table th,
+.leave-table td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+.leave-table th {
+  background-color: #007bff;
+  color: white;
+}
+
+.leave-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.leave-table tr:hover {
+  background-color: #eef5ff;
+}

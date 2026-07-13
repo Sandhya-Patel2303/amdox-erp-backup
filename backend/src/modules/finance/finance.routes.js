@@ -5,7 +5,9 @@ const router=express.Router();
 const {
 
 getTransactions,
-createTransaction
+createTransaction,
+updateTransaction,
+deleteTransaction
 
 }=require("./finance.controller");
 
@@ -17,6 +19,16 @@ getTransactions
 router.post(
 "/transactions",
 createTransaction
+);
+
+router.put(
+"/transactions/:id",
+updateTransaction
+);
+
+router.delete(
+"/transactions/:id",
+deleteTransaction
 );
 
 module.exports=router;

@@ -43,7 +43,10 @@ const updateEmployeeSchema = Joi.object({
 
   salary: Joi.number().integer().min(0),
 
-  joiningDate: Joi.date().max("now"),
+ joiningDate: Joi.alternatives().try(
+  Joi.date().iso(),
+  Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/)
+),
 
   role: Joi.string().valid(...roles),
 })

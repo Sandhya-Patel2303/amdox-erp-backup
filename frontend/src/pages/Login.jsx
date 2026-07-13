@@ -12,21 +12,35 @@ function Login() {
   const handleLogin = async (e) => {
     e.preventDefault();
 
+    
     try {
-      const response = await loginUser({
-        email,
-        password,
-      });
+  const response = await loginUser({
+    email,
+    password,
+  });
 
-      localStorage.setItem(
-        "token",
-        response.data.data.accessToken
-      );
+  const user = response.data.data.user;
 
-      alert("Login Successful");
-      navigate("/dashboard");
+  localStorage.setItem(
+    "token",
+    response.data.data.accessToken
+  );
 
-    } catch (error) {
+  localStorage.setItem(
+    "user",
+    JSON.stringify(user)
+  );
+
+  alert("Login Successful");
+
+  if (user.role === "admin") {
+    navigate("/dashboard");
+  } else {
+    navigate("/employee-dashboard");
+  }
+
+} catch (error) {
+
       alert(
         error?.response?.data?.message || "Login Failed"
       );

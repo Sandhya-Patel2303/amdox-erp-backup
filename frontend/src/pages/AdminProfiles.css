@@ -1,0 +1,58 @@
+.admin-profile-container {
+
+  padding:30px;
+
+}
+
+
+.admin-profile-container h1 {
+
+  margin-bottom:20px;
+
+}
+
+
+.profile-table {
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  background:white;
+
+}
+
+
+.profile-table th,
+.profile-table td {
+
+  border:1px solid #ddd;
+
+  padding:12px;
+
+  text-align:center;
+
+}
+
+
+.profile-table th {
+
+  background:#007bff;
+
+  color:white;
+
+}
+
+
+.profile-table tr:nth-child(even){
+
+  background:#f8f9fa;
+
+}
+
+
+.profile-table tr:hover{
+
+  background:#eef5ff;
+
+}

@@ -29,7 +29,7 @@ const register = asyncHandler(async (req, res) => {
   }
 
   // Create user
-  const user = await User.create({ name, email, password, role });
+  const user = await User.create({ name, email, password, role:role||"employee" });
 
   // Generate tokens
   const accessToken = generateAccessToken(user._id);
@@ -42,11 +42,17 @@ const register = asyncHandler(async (req, res) => {
   res.cookie('refreshToken', refreshToken, cookieOptions);
 
   res.status(201).json(
-    new ApiResponse(201, 'User registered successfully', {
-      user,
-      accessToken,
-    })
-  );
+  new ApiResponse(201, 'User registered successfully', {
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role
+    },
+    accessToken,
+  })
+);
+
 });
 
 // @desc    Login user
@@ -89,11 +95,17 @@ const login = asyncHandler(async (req, res) => {
   res.cookie('accessToken', accessToken, cookieOptions);
 
   res.status(200).json(
-    new ApiResponse(200, 'Login successful', {
-      user,
-      accessToken,
-    })
-  );
+  new ApiResponse(200, 'Login successful', {
+    user: {
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role
+    },
+    accessToken,
+  })
+);
+
 });
 
 // @desc    Logout user

@@ -1,4 +1,5 @@
 import React,{useEffect,useState} from "react";
+import { saveAs } from "file-saver";
 import "./Employees.css";
 
 import {
@@ -12,9 +13,9 @@ from "../services/employeeService";
 const Employees=()=>{
 
 const [employees,setEmployees]=useState([]);
-
+const [search,setSearch]=useState("");
 const [editId,setEditId]=useState(null);
-
+const [selectedEmployee,setSelectedEmployee]=useState(null);
 const [formData,setFormData]=useState({
 
 name:"",
@@ -26,6 +27,17 @@ salary:"",
 joiningDate:""
 
 });
+
+const filteredEmployees=employees.filter(
+(emp)=>
+
+emp.name
+?.toLowerCase()
+.includes(
+search.toLowerCase()
+)
+
+);
 
 useEffect(()=>{
 
@@ -71,6 +83,7 @@ await updateEmployee(
 editId,
 employeeData
 );
+console.log(employeeData);
 
 alert("Employee Updated");
 
@@ -103,10 +116,12 @@ joiningDate:""
 }catch(error){
 
 console.log(error);
-
 alert(
+
 error?.response?.data?.message ||
+
 "Operation Failed"
+
 );
 
 }
@@ -134,6 +149,18 @@ employee.joiningDate?.split("T")[0] || ""
 
 const handleDelete=async(id)=>{
 
+const confirmDelete=
+
+window.confirm(
+"Are you sure you want to delete this employee?"
+);
+
+if(!confirmDelete){
+
+return;
+
+}
+
 try{
 
 await deleteEmployee(id);
@@ -150,15 +177,90 @@ console.log(error);
 
 };
 
+const exportCSV=()=>{
+
+const csvData=[
+
+[
+"Name",
+"Email",
+"Department",
+"Designation"
+],
+
+...employees.map((emp)=>([
+
+emp.name,
+emp.email,
+emp.department,
+emp.designation
+
+]))
+
+];
+
+const csvContent=
+
+csvData
+.map((row)=>row.join(","))
+.join("\n");
+
+const blob=
+
+new Blob(
+
+[csvContent],
+
+{
+
+type:"text/csv;charset=utf-8;"
+
+}
+
+);
+
+saveAs(
+blob,
+"employees-report.csv"
+);
+
+};
 return(
 
 <div className="employee-container">
 
 <h1 className="employee-title">
-
 Employee Management
-
 </h1>
+<button
+onClick={exportCSV}
+style={{
+
+padding:"10px",
+marginBottom:"20px"
+
+}}
+>
+
+Export Employees CSV
+
+</button>
+<input
+
+type="text"
+placeholder="Search employee..."
+
+value={search}
+
+onChange={(e)=>
+setSearch(
+e.target.value
+)
+}
+
+/>
+
+<br/><br/>
 
 <form
 className="employee-form"
@@ -243,9 +345,19 @@ type="submit"
 
 <tbody>
 
-{employees.map((employee)=>(
+{filteredEmployees.map((employee)=>(
 
-<tr key={employee._id}>
+<tr
+key={employee._id}
+
+onClick={()=>
+setSelectedEmployee(employee)
+}
+
+style={{
+cursor:"pointer"
+}}
+>
 
 <td>{employee.name}</td>
 <td>{employee.email}</td>
@@ -261,7 +373,9 @@ Edit
 </button>
 
 <button
-onClick={()=>handleDelete(employee._id)}
+onClick={()=>
+handleDelete(employee._id)
+}
 >
 Delete
 </button>
@@ -275,7 +389,68 @@ Delete
 </tbody>
 
 </table>
+{
 
+selectedEmployee && (
+
+<div
+style={{
+
+position:"fixed",
+top:"50%",
+left:"50%",
+transform:"translate(-50%,-50%)",
+background:"white",
+padding:"25px",
+borderRadius:"10px",
+boxShadow:"0 0 10px gray"
+
+}}
+>
+
+<h2>
+Employee Details
+</h2>
+
+<p>
+Name: {selectedEmployee.name}
+</p>
+
+<p>
+Email: {selectedEmployee.email}
+</p>
+
+<p>
+Phone: {selectedEmployee.phone}
+</p>
+
+<p>
+Department: {selectedEmployee.department}
+</p>
+
+<p>
+Designation: {selectedEmployee.designation}
+</p>
+
+<p>
+Salary: ₹ {selectedEmployee.salary}
+</p>
+
+<button
+onClick={()=>
+setSelectedEmployee(null)
+}
+>
+
+Close
+
+</button>
+
+</div>
+
+)
+
+}
 </div>
 
 );
